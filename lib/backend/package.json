@@ -1,0 +1,14 @@
+{
+  "name": "@workspace/backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@workspace/apis": "workspace:*",
+    "@workspace/game-engine": "workspace:*",
+    "@workspace/shared-types": "workspace:*"
+  }
+}

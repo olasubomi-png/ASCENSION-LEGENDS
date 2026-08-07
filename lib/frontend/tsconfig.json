@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "references": [
+    { "path": "../apis" },
+    { "path": "../assets" },
+    { "path": "../audio" },
+    { "path": "../shared-types" },
+    { "path": "../ui" }
+  ],
+  "include": ["src"]
+}

@@ -11,6 +11,36 @@
     },
     {
       "path": "./lib/api-zod"
+    },
+    {
+      "path": "./lib/apis"
+    },
+    {
+      "path": "./lib/assets"
+    },
+    {
+      "path": "./lib/audio"
+    },
+    {
+      "path": "./lib/backend"
+    },
+    {
+      "path": "./lib/characters"
+    },
+    {
+      "path": "./lib/frontend"
+    },
+    {
+      "path": "./lib/game-engine"
+    },
+    {
+      "path": "./lib/shared-types"
+    },
+    {
+      "path": "./lib/ui"
+    },
+    {
+      "path": "./lib/utilities"
     }
   ]
 }

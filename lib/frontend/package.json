@@ -1,0 +1,16 @@
+{
+  "name": "@workspace/frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@workspace/apis": "workspace:*",
+    "@workspace/assets": "workspace:*",
+    "@workspace/audio": "workspace:*",
+    "@workspace/shared-types": "workspace:*",
+    "@workspace/ui": "workspace:*"
+  }
+}

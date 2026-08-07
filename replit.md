@@ -48,7 +48,14 @@ A high-fidelity Discord MMORPG bot — depth, social architecture, and visual am
   - `src/constants/` — Game, Discord, cache, job constants
   - `src/tests/` — Jest unit tests
 - `artifacts/api-server/` — Internal Admin API (Express 5)
-- `lib/` — Shared libraries
+- `lib/` — Shared libraries and future platform boundaries:
+  - `frontend` — Discord Activity, web, and mobile client bootstrap contracts
+  - `backend` — platform-neutral service composition contracts
+  - `game-engine` — pure deterministic engine boundary (no gameplay added yet)
+  - `assets`, `audio`, `characters`, `ui` — content and presentation contracts
+  - `shared-types` — branded IDs and cross-platform runtime types
+  - `apis` — versioned API envelopes and endpoint contracts
+  - `utilities` — runtime-neutral result/version primitives
 - `docs/` — Game design bibles, architecture docs, ADRs
 
 ## Architecture decisions
