@@ -18,8 +18,9 @@ function boolEnv(defaultValue: boolean = false) {
   return z.preprocess((val) => {
     if (typeof val === 'boolean') return val;
     if (val === 'true' || val === '1') return true;
-    if (val === 'false' || val === '0' || val === '' || val === undefined || val === null)
+    if (val === 'false' || val === '0' || val === '' || val === undefined || val === null) {
       return false;
+    }
     return defaultValue;
   }, z.boolean().default(defaultValue));
 }
@@ -45,12 +46,17 @@ const envSchema = z.object({
 
 function loadEnv(): Environment {
   const result = envSchema.safeParse(process.env);
+
   if (!result.success) {
-    const errors = result.error.errors
-      .map((e) => `  • ${e.path.join('.')}: ${e.message}`)
+    // Zod exposes validation failures through `issues` in current versions.
+    // Formatting every issue ensures all configuration errors are reported at once.
+    const errors = result.error.issues
+      .map((issue) => `  • ${issue.path.join('.') || '<root>'}: ${issue.message}`)
       .join('\n');
+
     throw new Error(`Environment validation failed:\n${errors}`);
   }
+
   // Safe cast — the Zod schema output matches the Environment interface
   return result.data as unknown as Environment;
 }
